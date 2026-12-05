@@ -149,6 +149,21 @@ renderRoom();renderCatalog();
 #objectTools{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:9px}
 #objectTools button{padding:8px 11px;font-size:12px}
 #selectedLabel{font-size:11px;color:#a33d7b;min-width:100%;text-align:center}
+
+#room .arch-openbar{position:absolute;z-index:2;top:118px;left:27%;width:48%;height:13px;background:#c58d62;border:3px solid white;border-radius:8px;box-shadow:0 7px 0 #0001}
+#room .arch-openbar:after{content:"";position:absolute;left:12%;right:12%;top:10px;height:5px;background:#f8dfc7}
+#room .arch-vanity{position:absolute;z-index:2;right:18px;bottom:80px;width:78px;height:58px;background:#f2c5dc;border:5px solid white;border-radius:8px}
+#room .arch-vanity:before{content:"🪞";position:absolute;top:-47px;left:15px;font-size:31px}
+#room .arch-bunk{position:absolute;z-index:2;left:12px;bottom:80px;width:90px;height:105px;border:7px solid white;border-radius:10px;background:linear-gradient(#f6c6df 0 46%,#fff 47% 53%,#c9b9f1 54%)}
+#room .arch-bunk:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:5px solid white}
+#room .arch-slide{position:absolute;z-index:2;right:14px;bottom:80px;width:78px;height:65px;border:5px solid white;border-radius:12px 12px 5px 5px;background:linear-gradient(135deg,#f8b5d5,#c5b6f4)}
+#room .arch-slide:after{content:"";position:absolute;left:24px;bottom:-7px;width:22px;height:8px;border-radius:5px;background:#fff}
+#room .arch-fireplace{z-index:2}
+#room .item{cursor:grab;touch-action:none}
+#room .item:active{cursor:grabbing}
+@keyframes lampOn{0%,100%{filter:brightness(1)}50%{filter:brightness(2.1) drop-shadow(0 0 20px #ffe66d)}}
+@keyframes shakeHard{0%,100%{transform:rotate(0)}20%{transform:rotate(-18deg)}40%{transform:rotate(15deg)}60%{transform:rotate(-12deg)}80%{transform:rotate(8deg)}}
+@keyframes doorOpen{to{transform:perspective(120px) rotateY(-65deg);transform-origin:left center}}
 </style>
 <div id="objectTools" class="panel">
 <div id="selectedLabel">برای انتخاب وسیله، یک بار روی آن بزن؛ برای حرکت ویژه، دوبار لمس کن.</div>
@@ -197,6 +212,17 @@ if(cls==='fx-toy'||cls==='fx-vehicle')particle('⭐',box.left-parent.left+box.wi
 if(emoji==='💡'||label.includes('چراغ')||label.includes('آباژور')){el.dataset.on=el.dataset.on==='1'?'0':'1';el.style.filter=el.dataset.on==='1'?'drop-shadow(0 0 16px #ffe66d) brightness(1.4)':'none';}
 if(emoji==='🧂'||label.includes('نمک'))for(let n=0;n<7;n++)particle('·',box.left-parent.left+box.width/2+(Math.random()*34-17),box.top-parent.top+15+Math.random()*20);
 if(emoji==='🧼'||label.includes('صابون'))for(let n=0;n<6;n++)particle('🫧',box.left-parent.left+Math.random()*box.width,box.top-parent.top+Math.random()*15);
+if(emoji==='🧼'||label.includes('صابون')){for(let n=0;n<10;n++)particle('🫧',box.left-parent.left+Math.random()*box.width,box.top-parent.top+Math.random()*20);el.animate([{transform:'rotate(-16deg) scale(1.12)'},{transform:'rotate(16deg) scale(1.08)'},{transform:'rotate(0) scale(1)'}],{duration:700});}
+if(emoji==='🧂'||label.includes('نمک')){el.animate([{transform:'rotate(-24deg)'},{transform:'rotate(22deg)'},{transform:'rotate(0)'}],{duration:650});}
+if(emoji==='💡'||label.includes('چراغ')){el.animate([{filter:'brightness(.6)'},{filter:'brightness(2.2) drop-shadow(0 0 20px #ffe66d)'},{filter:el.dataset.on==='1'?'brightness(1.4)':'brightness(.7)'}],{duration:500});}
+if(emoji==='📺'||label.includes('تلویزیون')){el.dataset.on=el.dataset.on==='1'?'0':'1';el.style.filter=el.dataset.on==='1'?'drop-shadow(0 0 14px #9ce8ff) brightness(1.5)':'none';particle(el.dataset.on==='1'?'📺':'🌙',box.left-parent.left+box.width/2,box.top-parent.top-8);}
+if(emoji==='🧊'||label.includes('یخچال')){el.animate([{transform:'perspective(120px) rotateY(0)'},{transform:'perspective(120px) rotateY(-35deg)'},{transform:'perspective(120px) rotateY(0)'}],{duration:650});particle('❄️',box.left-parent.left+box.width/2,box.top-parent.top);}
+if(emoji==='🫖'||label.includes('کتری')){for(let n=0;n<5;n++)particle('♨️',box.left-parent.left+box.width/2+(Math.random()*20-10),box.top-parent.top-10);}
+if(emoji==='🪟'||label.includes('پرده')){el.animate([{transform:'skewX(0)'},{transform:'skewX(-15deg)'},{transform:'skewX(12deg)'},{transform:'skewX(0)'}],{duration:800});}
+if(emoji==='🧸'||label.includes('خرس')){el.animate([{transform:'translateY(0)'},{transform:'translateY(-28px) rotate(12deg)'},{transform:'translateY(0)'}],{duration:700});}
+if(emoji==='🚗'||emoji==='🚂'){el.animate([{transform:'translateX(0)'},{transform:'translateX(55px)'},{transform:'translateX(0)'}],{duration:900});}
+if(emoji==='🐶'||emoji==='🐱'||emoji==='🐈'){el.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY(-15px) rotate(-12deg)'},{transform:'translateY(0) rotate(12deg)'},{transform:'translateY(0)'}],{duration:850});}
+
 if(emoji==='🚰'||label.includes('سینک'))for(let n=0;n<5;n++)particle('💦',box.left-parent.left+Math.random()*box.width,box.top-parent.top+10);
 }
 function buildArchitecture(){
@@ -205,10 +231,10 @@ let add=(cls,style)=>{let e=document.createElement('div');e.className='arch '+cl
 let configs={
 bed:()=>{add('arch-window w1');add('arch-window w2');add('arch-rug');add('arch-bedwall');},
 living:()=>{add('arch-window w1');add('arch-window w2');add('arch-fireplace');add('arch-rug');add('arch-shelf');},
-kitchen:()=>{add('arch-window w1');add('arch-window w2');add('arch-island');add('arch-shelf');},
-parents:()=>{add('arch-window w1');add('arch-window w2');add('arch-rug');add('arch-bedwall');add('arch-shelf');},
-kids:()=>{add('arch-window w1');add('arch-window w2');add('arch-playmat');add('arch-shelf');},
-play:()=>{add('arch-window w1');add('arch-window w2');add('arch-playmat');add('arch-shelf');}
+kitchen:()=>{add('arch-window w1');add('arch-island');add('arch-openbar');add('arch-shelf');},
+parents:()=>{add('arch-window w1');add('arch-window w2');add('arch-rug');add('arch-bedwall');add('arch-vanity');},
+kids:()=>{add('arch-window w1');add('arch-window w2');add('arch-playmat');add('arch-bunk');add('arch-shelf');},
+play:()=>{add('arch-window w1');add('arch-window w2');add('arch-playmat');add('arch-slide');add('arch-shelf');}
 };(configs[current]||configs.bed)();
 let old=roomEl.querySelector('#window');if(old)old.style.display='none';
 }
