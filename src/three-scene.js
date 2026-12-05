@@ -97,7 +97,7 @@ import * as THREE from 'three';
     scene.add(new THREE.HemisphereLight('#ffffff','#c4a4b9',2.1));
     const key=new THREE.DirectionalLight('#ffffff',3.2);key.position.set(3,5,4);key.castShadow=true;scene.add(key);
     const fill=new THREE.DirectionalLight('#f7c4e0',1.1);fill.position.set(-4,2,-3);scene.add(fill);
-    const floor=mesh(new THREE.CircleGeometry(2.4,64),mat('#fbe8f1'),0,-.07,0);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;
+    const floor=mesh(new THREE.CircleGeometry(2.4,64),mat('#fbe8f1'),0,-.07,0,scene);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;
     resizeObserver=new ResizeObserver(resize);resizeObserver.observe($('threeCanvas'));resize();
     animate();
   }
