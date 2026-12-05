@@ -44,6 +44,30 @@ button:active{transform:scale(.97)}button.active{background:var(--hot);color:whi
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#65415f;color:white;border-radius:18px;padding:10px 16px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;white-space:nowrap}
 footer{text-align:center;font-size:10px;color:#a78aa2;padding:10px}
 @media(max-width:390px){#room{height:300px}#catalog{grid-template-columns:repeat(4,1fr)}.item{font-size:47px}#rooms{grid-template-columns:repeat(3,1fr)}}
+</style><style>
+#room .item{will-change:transform,filter;transform-origin:50% 85%}
+#room .fx-person{animation:pdance .9s ease-in-out}
+#room .fx-toy{animation:tbounce .75s cubic-bezier(.2,.8,.3,1)}
+#room .fx-vehicle{animation:tdrive .9s ease-in-out}
+#room .fx-furniture{animation:frock .65s ease}
+#room .fx-electronic{animation:epulse .7s ease}
+#room .fx-food{animation:fpop .65s ease}
+#room .fx-clean{animation:cf .8s ease}
+#room .fx-plant{animation:ps .9s ease}
+#room .fx-animal{animation:ah .8s ease}
+#room .fx-light{animation:lb .7s ease}
+#room .fx-generic{animation:gw .7s ease}
+@keyframes pdance{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-13px) rotate(-12deg)}45%{transform:translateY(0) rotate(10deg)}70%{transform:translateY(-8px) rotate(-8deg)}}
+@keyframes tbounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-26px) rotate(12deg)}65%{transform:translateY(-5px) rotate(-9deg)}}
+@keyframes tdrive{0%{transform:translateX(0)}45%{transform:translateX(35px) rotate(8deg)}100%{transform:translateX(0)}}
+@keyframes frock{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes epulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12);filter:brightness(1.5) drop-shadow(0 0 9px #ffe66d)}}
+@keyframes fpop{0%,100%{transform:scale(1)}50%{transform:scale(1.22) rotate(10deg)}}
+@keyframes cf{0%,100%{transform:rotate(0) scale(1)}40%{transform:rotate(-15deg) scale(1.16)}70%{transform:rotate(12deg) scale(1.1)}}
+@keyframes ps{0%,100%{transform:rotate(0)}30%{transform:rotate(-13deg)}70%{transform:rotate(13deg)}}
+@keyframes ah{0%,100%{transform:translateY(0)}35%{transform:translateY(-20px) rotate(-9deg)}70%{transform:translateY(0) rotate(9deg)}}
+@keyframes lb{0%,100%{filter:brightness(.85)}35%,65%{filter:brightness(1.8) drop-shadow(0 0 18px #ffe66d)}}
+@keyframes gw{0%,100%{transform:rotate(0) scale(1)}30%{transform:rotate(-12deg) scale(1.12)}70%{transform:rotate(12deg) scale(1.12)}}
 </style></head>
 <body>
 <div id="intro"><div class="box"><div class="house">🏡🎀</div><div style="font-size:17px">دنیای شیرین خانه‌سازی</div><div class="name">Zahra</div><div>خانه‌ی رویایی خودت را بساز!</div><button id="start">شروع بازی ✨</button></div></div>
@@ -141,25 +165,39 @@ function sizeSelected(factor){if(!selectedItem)return toast('اول یک وسی�
 document.getElementById('smaller').onclick=()=>sizeSelected(.82);
 document.getElementById('bigger').onclick=()=>sizeSelected(1.22);
 document.getElementById('removeSelected').onclick=()=>{if(!selectedItem)return toast('وسیله‌ای انتخاب نشده');let i=+selectedItem.dataset.index;getData().items.splice(i,1);selectedItem=null;save();renderRoom();toast('وسیله برداشته شد');};
-function effect(el,it){let label=(it.label||'').toLowerCase(),emoji=it.emoji;
-el.classList.remove('jiggle','glow','bubble','spin');void el.offsetWidth;
-let fx='✨',cls='jiggle';
-if(emoji==='🧂'||label.includes('نمک')){fx='🧂';cls='jiggle';}
-else if(emoji==='🧼'||label.includes('صابون')){fx='🫧';cls='bubble';}
-else if(emoji==='💡'||label.includes('چراغ')||label.includes('آباژور')){fx='💡';cls='glow';}
-else if(emoji==='🚰'||label.includes('سینک')){fx='💦';cls='jiggle';}
-else if(emoji==='🌀'||label.includes('پنکه')){fx='💨';cls='spin';}
-else if(emoji==='🧊'||label.includes('یخچال')){fx='❄️';cls='jiggle';}
-else if(emoji==='🚪'||label.includes('در')){fx='🚪';cls='bubble';}
-else if(emoji==='🪑'||emoji==='🛋️'||emoji==='🛏️'){fx='💗';cls='bubble';}
-else if(emoji==='🐱'||emoji==='🐶'){fx='💕';cls='bubble';}
-else if(emoji==='🌸'||emoji==='🌷'||emoji==='🪴'){fx='🌼';cls='spin';}
-else if(emoji==='🎈'||emoji==='🎀'){fx='🎉';cls='bubble';}
+function effect(el,it){
+const label=(it.label||'').toLowerCase(),emoji=it.emoji;
+el.classList.remove('jiggle','glow','bubble','spin','fx-person','fx-toy','fx-vehicle','fx-furniture','fx-electronic','fx-food','fx-clean','fx-plant','fx-animal','fx-light','fx-generic');void el.offsetWidth;
+let cls='fx-generic',fx='✨';
+const people=['👨🏻','👩🏻','👧🏻','👦🏻','👶🏻','👨‍👩‍👧‍👦'];
+const toys=['🧸','🧩','🎈','🎪','🎨','🎀','⭐','🌈','🦄','🐻','🪁'];
+const vehicles=['🚗','🚂','🛝','🎠'];
+const furniture=['🛏️','🛌','🛋️','🪑','🗄️','👗','🪞','🧺','🪵','🪟'];
+const electronic=['📺','🧊','🌀','🚰','🍳','🫖'];
+const foods=['🍓','🍎','🍰','🍪','🧁','🥛','🧃','🍽️'];
+const clean=['🧼','🧂','🧴'];
+const plants=['🌸','🌷','🌼','🪴','🌹','🎍'];
+if(people.includes(emoji)||['پدر','مادر','دختر','پسر','نوزاد','خانواده'].some(x=>label.includes(x))){cls='fx-person';fx='💃';}
+else if(['🐶','🐱','🐈','🐻'].includes(emoji)||label.includes('گربه')||label.includes('سگ')){cls='fx-animal';fx='🐾';}
+else if(vehicles.includes(emoji)||label.includes('ماشین')||label.includes('قطار')){cls='fx-vehicle';fx='💨';}
+else if(toys.includes(emoji)||label.includes('اسباب')||label.includes('عروسک')||label.includes('خرس')){cls='fx-toy';fx='🎉';}
+else if(emoji==='💡'||label.includes('چراغ')||label.includes('آباژور')){cls='fx-light';fx='💡';}
+else if(clean.includes(emoji)||label.includes('صابون')||label.includes('نمک')){cls='fx-clean';fx=emoji==='🧂'?'🧂':'🫧';}
+else if(plants.includes(emoji)||label.includes('گل')||label.includes('گلدان')){cls='fx-plant';fx='🌼';}
+else if(electronic.includes(emoji)||label.includes('تلویزیون')||label.includes('یخچال')||label.includes('سینک')){cls='fx-electronic';fx='⚡';}
+else if(foods.includes(emoji)||label.includes('کیک')||label.includes('میوه')){cls='fx-food';fx='🍬';}
+else if(furniture.includes(emoji)||label.includes('مبل')||label.includes('تخت')||label.includes('صندلی')){cls='fx-furniture';fx='💗';}
 el.classList.add(cls);
-let box=el.getBoundingClientRect(),parent=decorEl.getBoundingClientRect(),p=document.createElement('span');p.className='fx';p.textContent=fx;p.style.left=(box.left-parent.left+box.width/2)+'px';p.style.top=(box.top-parent.top)+'px';decorEl.append(p);setTimeout(()=>p.remove(),1050);
-if(emoji==='💡'||label.includes('چراغ')||label.includes('آباژور')){el.dataset.on=el.dataset.on==='1'?'0':'1';el.style.filter=el.dataset.on==='1'?'drop-shadow(0 0 15px #ffe66d) brightness(1.25)':'none';}
-if(emoji==='🧂'||label.includes('نمک')){for(let n=0;n<5;n++){let q=document.createElement('span');q.className='fx';q.textContent='·';q.style.left=(box.left-parent.left+box.width/2+(Math.random()*34-17))+'px';q.style.top=(box.top-parent.top+15)+'px';q.style.color='#fff';decorEl.append(q);setTimeout(()=>q.remove(),900);}}
-if(emoji==='🧼'||label.includes('صابون')){for(let n=0;n<4;n++){let q=document.createElement('span');q.className='fx';q.textContent='🫧';q.style.left=(box.left-parent.left+Math.random()*box.width)+'px';q.style.top=(box.top-parent.top)+'px';decorEl.append(q);setTimeout(()=>q.remove(),1100);}}
+const box=el.getBoundingClientRect(),parent=decorEl.getBoundingClientRect();
+function particle(symbol,x,y){const p=document.createElement('span');p.className='fx';p.textContent=symbol;p.style.left=x+'px';p.style.top=y+'px';decorEl.append(p);setTimeout(()=>p.remove(),1200);}
+particle(fx,box.left-parent.left+box.width/2,box.top-parent.top);
+if(cls==='fx-person')particle('💖',box.left-parent.left+box.width/2+12,box.top-parent.top-12);
+if(cls==='fx-animal)particle('🐾',box.left-parent.left+box.width/2,box.top-parent.top+20);
+if(cls==='fx-toy'||cls==='fx-vehicle')particle('⭐',box.left-parent.left+box.width/2+16,box.top-parent.top-5);
+if(emoji==='💡'||label.includes('چراغ')||label.includes('آباژور')){el.dataset.on=el.dataset.on==='1'?'0':'1';el.style.filter=el.dataset.on==='1'?'drop-shadow(0 0 16px #ffe66d) brightness(1.4)':'none';}
+if(emoji==='🧂'||label.includes('نمک'))for(let n=0;n<7;n++)particle('·',box.left-parent.left+box.width/2+(Math.random()*34-17),box.top-parent.top+15+Math.random()*20);
+if(emoji==='🧼'||label.includes('صابون'))for(let n=0;n<6;n++)particle('🫧',box.left-parent.left+Math.random()*box.width,box.top-parent.top+Math.random()*15);
+if(emoji==='🚰'||label.includes('سینک'))for(let n=0;n<5;n++)particle('💦',box.left-parent.left+Math.random()*box.width,box.top-parent.top+10);
 }
 function buildArchitecture(){
 roomEl.querySelectorAll('.arch').forEach(x=>x.remove());
