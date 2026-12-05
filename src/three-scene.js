@@ -157,7 +157,7 @@ import * as THREE from 'three';
   $('open3D').addEventListener('click',()=>{
     const el=document.querySelector('#decor .item.selected');
     if(!el){const msg=$('selectedLabel');msg.textContent='ابتدا یک وسیله را انتخاب کن.';return;}
-    const label=el.title||'وسیله خانه',emoji=el.textContent.trim()||'';
+    const label=el.title||'وسیله خانه',emoji=el.dataset.emoji||'';
     open(label,emoji);
   });
   $('rotate360').addEventListener('click',()=>{if(!model)return;spin={start:performance.now(),duration:2600,from:model.rotation.y};});
