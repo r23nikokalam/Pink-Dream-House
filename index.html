@@ -250,4 +250,165 @@ document.getElementById('undo').addEventListener('click',()=>{selectedItem=null;
 })();
 </script>
 
+
+<style id="deluxe-motion-css">
+/* Deluxe articulated characters, dimensional toys and room-specific architecture */
+#room.room-bed{--room-wall:#f8d7e8;--trim:#bd79a2}
+#room.room-living{--room-wall:#d9e8f7;--trim:#688eae}
+#room.room-kitchen{--room-wall:#f8edc9;--trim:#b58d50}
+#room.room-parents{--room-wall:#e7dcf8;--trim:#9074b5}
+#room.room-kids{--room-wall:#d9f0e5;--trim:#559b83}
+#room.room-play{--room-wall:#ffe0cc;--trim:#d78359}
+#room.room-bed #wall,#room.room-living #wall,#room.room-kitchen #wall,#room.room-parents #wall,#room.room-kids #wall,#room.room-play #wall{background-color:var(--room-wall)!important;background-image:linear-gradient(90deg,#ffffff22 1px,transparent 1px),linear-gradient(#ffffff25 1px,transparent 1px)!important;background-size:26px 26px!important}
+#room.room-living #wall{background-image:linear-gradient(135deg,#d9e8f7 25%,#c9dff0 25%,#c9dff0 50%,#d9e8f7 50%,#d9e8f7 75%,#c9dff0 75%)!important;background-size:44px 44px!important}
+#room.room-kitchen #wall{background-image:linear-gradient(45deg,#ffffff80 25%,transparent 25%,transparent 75%,#ffffff80 75%),linear-gradient(45deg,#ffffff80 25%,transparent 25%,transparent 75%,#ffffff80 75%)!important;background-position:0 0,16px 16px!important;background-size:32px 32px!important}
+#room.room-parents #wall{background-image:radial-gradient(ellipse at center,#ffffff55 0 2px,transparent 3px)!important;background-size:24px 24px!important}
+#room.room-kids #wall{background-image:radial-gradient(circle,#ffffffa0 0 3px,transparent 4px)!important;background-size:30px 30px!important}
+#room.room-play #wall{background-image:repeating-linear-gradient(135deg,#ffffff44 0 12px,transparent 12px 24px)!important}
+#room.room-living #door{width:66px;height:118px;right:18px;background:linear-gradient(90deg,#93654c,#c9946f 18%,#b77b59 80%,#81563f);border-radius:3px 3px 0 0}
+#room.room-kitchen #door{width:48px;height:92px;right:34px;background:linear-gradient(90deg,#fff,#dce8e7);border:5px solid #a9c5c2;border-radius:4px}
+#room.room-parents #door{width:72px;height:126px;right:18px;background:linear-gradient(90deg,#a58ac5,#d1bee7);border:7px double #fff;border-radius:12px 12px 0 0}
+#room.room-kids #door{width:58px;height:100px;right:28px;background:linear-gradient(90deg,#70bca4,#b4e3d2);border:6px solid #fff;border-radius:18px 18px 0 0}
+#room.room-play #door{width:78px;height:112px;right:15px;background:linear-gradient(90deg,#f6a66f,#ffd19d);border:7px solid #fff;border-radius:22px 22px 0 0}
+#room.room-living .arch-window{width:92px;height:76px;border-radius:50% 50% 7px 7px}
+#room.room-kitchen .arch-window{width:62px;height:70px;border-radius:4px;border:5px solid #fff}
+#room.room-parents .arch-window{width:86px;height:102px;border:9px double #fff;border-radius:42px 42px 5px 5px}
+#room.room-kids .arch-window{width:78px;height:88px;border:7px solid #fff;border-radius:18px}
+#room.room-play .arch-window{width:90px;height:74px;border:6px solid #fff;border-radius:22px 5px 22px 5px}
+#room .item{filter:drop-shadow(0 5px 3px #52354b44);transition:filter .25s}
+#room .item.deluxe-person{width:72px;height:112px;font-size:52px!important;filter:drop-shadow(0 8px 5px #53354b55)}
+#room .item.deluxe-toy{filter:drop-shadow(2px 6px 3px #47304766) drop-shadow(-1px -1px 1px #fff)}
+.character-svg{width:100%;height:100%;overflow:visible;transform-origin:50% 85%}
+.character-svg .limb{transform-box:fill-box;transform-origin:50% 8%}
+.character-svg .arm-left{transform-origin:78% 24%}
+.character-svg .arm-right{transform-origin:22% 24%}
+.character-svg .leg-left{transform-origin:43% 66%}
+.character-svg .leg-right{transform-origin:57% 66%}
+.deluxe-person.dance-girl .character-svg{animation:girlGroove 1.65s cubic-bezier(.45,.05,.35,.95) infinite}
+.deluxe-person.dance-boy .character-svg{animation:boyMoonwalk 2.15s ease-in-out infinite}
+.deluxe-person.dance-family .character-svg{animation:familyBounce 1.7s ease-in-out infinite}
+.deluxe-person:not(.dancing) .character-svg{animation:idleBreath 2.6s ease-in-out infinite}
+.deluxe-person.dancing .arm-left{animation:armWaveL .82s ease-in-out infinite alternate}
+.deluxe-person.dancing .arm-right{animation:armWaveR .82s ease-in-out infinite alternate}
+.deluxe-person.dancing .leg-left{animation:legStepL .62s ease-in-out infinite alternate}
+.deluxe-person.dancing .leg-right{animation:legStepR .62s ease-in-out infinite alternate}
+@keyframes girlGroove{0%,100%{transform:translateY(0) rotate(-5deg)}25%{transform:translateY(-8px) rotate(7deg) scale(1.03)}50%{transform:translateY(0) rotate(-8deg)}75%{transform:translateY(-6px) rotate(8deg)}}
+@keyframes boyMoonwalk{0%{transform:translateX(0) skewX(0)}25%{transform:translateX(9px) skewX(-8deg)}50%{transform:translateX(0) skewX(0)}75%{transform:translateX(-9px) skewX(8deg)}100%{transform:translateX(0)}}
+@keyframes familyBounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes idleBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.018)}}
+@keyframes armWaveL{from{transform:rotate(-25deg)}to{transform:rotate(42deg)}}
+@keyframes armWaveR{from{transform:rotate(28deg)}to{transform:rotate(-42deg)}}
+@keyframes legStepL{from{transform:rotate(-16deg)}to{transform:rotate(20deg)}}
+@keyframes legStepR{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+.deluxe-toy .toy-svg{width:100%;height:100%;overflow:visible;animation:toyShow 1.8s ease-in-out infinite}
+@keyframes toyShow{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+#soundToggle{background:#e5f7f0;color:#34755e}
+#motionLegend{font-size:11px;text-align:center;color:#8e6283;margin-top:7px}
+@media(max-width:390px){#room .item.deluxe-person{width:62px;height:98px}}
+</style>
+<section class="panel" id="soundPanel"><h2>🔊 صدا و حرکت</h2><div class="row"><button id="soundToggle">🔊 صدا روشن است</button><button id="danceAll">💃 جشن خانوادگی!</button></div><div id="motionLegend">هر شخصیت و وسیله صدای مخصوص خودش را دارد؛ برای شنیدن، روی آن بزن.</div></section>
+<script id="deluxe-motion-script">
+(()=>{
+const roomEl=document.getElementById('room'),decorEl=document.getElementById('decor');
+let soundEnabled=true,audioCtx=null;
+const personLabels=['پدر','مادر','دختر','پسر','نوزاد','خانواده'];
+const personEmoji=['👨🏻','👩🏻','👧🏻','👦🏻','👶🏻','👨‍👩‍👧‍👦'];
+function personSVG(kind){
+const palette={
+girl:{skin:'#f3bd91',hair:'#57352d',shirt:'#f45ca8',pants:'#8855bd',shoe:'#fff0fa',skirt:true},
+boy:{skin:'#dca77c',hair:'#302a36',shirt:'#38a9d8',pants:'#324c91',shoe:'#f7f7ff'},
+mother:{skin:'#e6b38d',hair:'#4b2b35',shirt:'#bd73d7',pants:'#754b9a',shoe:'#fff'},
+father:{skin:'#c98e69',hair:'#3b302b',shirt:'#4d8acb',pants:'#33445f',shoe:'#fff'},
+baby:{skin:'#efc49f',hair:'#9a6d4d',shirt:'#ffcf69',pants:'#f2a4c7',shoe:'#fff'}
+};
+const p=palette[kind]||palette.girl;
+return '<svg class="character-svg" viewBox="0 0 100 150" role="img" aria-label="full body character">'+
+'<defs><linearGradient id="shirt-'+kind+'" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="'+p.shirt+'"/><stop offset="1" stop-color="#49305c" stop-opacity=".25"/></linearGradient><radialGradient id="skin-'+kind+'"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="'+p.skin+'"/></radialGradient></defs>'+
+'<ellipse cx="50" cy="145" rx="24" ry="4" fill="#52364b" opacity=".22"/>'+
+'<g class="limb leg-left"><path d="M43 91 Q36 112 36 130" stroke="'+p.pants+'" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M36 129 Q27 134 31 140 L47 140 Q51 135 40 130" fill="'+p.shoe+'"/></g>'+
+'<g class="limb leg-right"><path d="M57 91 Q64 112 64 130" stroke="'+p.pants+'" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M62 130 Q54 136 59 141 L76 141 Q80 135 66 130" fill="'+p.shoe+'"/></g>'+
+'<path d="M39 59 Q50 52 62 59 L66 98 Q50 105 34 98Z" fill="url(#shirt-'+kind+')" stroke="#ffffff55" stroke-width="2"/>'+
+'<g class="limb arm-left"><path d="M38 65 Q23 75 20 91" stroke="'+p.skin+'" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="19" cy="93" r="5" fill="'+p.skin+'"/></g>'+
+'<g class="limb arm-right"><path d="M62 65 Q77 75 80 91" stroke="'+p.skin+'" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="81" cy="93" r="5" fill="'+p.skin+'"/></g>'+
+'<path d="M45 51 L45 61 L56 61 L56 51" fill="'+p.skin+'"/>'+
+'<ellipse cx="50" cy="31" rx="21" ry="24" fill="url(#skin-'+kind+')" stroke="#b57f65" stroke-opacity=".3"/>'+
+'<path d="M29 31 Q25 7 50 7 Q76 7 71 34 Q66 17 51 18 Q39 17 29 31" fill="'+p.hair+'"/>'+
+'<circle cx="43" cy="32" r="2" fill="#47343b"/><circle cx="57" cy="32" r="2" fill="#47343b"/><path d="M44 42 Q50 47 57 41" fill="none" stroke="#a94d68" stroke-width="2" stroke-linecap="round"/>'+
+(kind==='girl'?'<path d="M34 59 Q50 67 66 59 L73 105 Q50 116 27 105Z" fill="#f35aa8" stroke="#fff" stroke-width="2"/><path d="M34 68 L18 84 M66 68 L82 84" stroke="'+p.skin+'" stroke-width="8" stroke-linecap="round"/>':'')+
+(kind==='boy'?'<path d="M30 13 Q50 -2 69 14 L68 22 Q48 13 32 24Z" fill="'+p.hair+'"/>':'')+
+'</svg>';
+}
+function teddySVG(){
+return '<svg class="toy-svg" viewBox="0 0 100 110"><defs><radialGradient id="fur"><stop stop-color="#f8d8a2"/><stop offset="1" stop-color="#a96c3d"/></radialGradient></defs><ellipse cx="50" cy="103" rx="31" ry="5" fill="#453044" opacity=".2"/><g fill="url(#fur)" stroke="#87512f" stroke-width="2"><circle cx="28" cy="18" r="13"/><circle cx="72" cy="18" r="13"/><ellipse cx="50" cy="34" rx="29" ry="27"/><ellipse cx="50" cy="72" rx="25" ry="29"/><ellipse cx="18" cy="62" rx="11" ry="20" transform="rotate(25 18 62)"/><ellipse cx="82" cy="62" rx="11" ry="20" transform="rotate(-25 82 62)"/><ellipse cx="34" cy="91" rx="13" ry="10"/><ellipse cx="66" cy="91" rx="13" ry="10"/></g><ellipse cx="50" cy="40" rx="14" ry="10" fill="#f7e1c4"/><circle cx="40" cy="31" r="3" fill="#30252a"/><circle cx="60" cy="31" r="3" fill="#30252a"/><ellipse cx="50" cy="39" rx="4" ry="3" fill="#50303a"/><path d="M44 46 Q50 51 56 46" fill="none" stroke="#75424a" stroke-width="2"/></svg>';
+}
+function characterKind(label){if(label.includes('دختر'))return 'girl';if(label.includes('پسر'))return 'boy';if(label.includes('مادر'))return 'mother';if(label.includes('پدر'))return 'father';if(label.includes('نوزاد'))return 'baby';return 'girl';}
+function drawSpecialItem(el,it){
+const label=it.label||'',emoji=it.emoji||'';
+if(personLabels.some(x=>label.includes(x))||personEmoji.includes(emoji)){
+const kind=characterKind(label),isDancer=kind==='girl'||kind==='boy'||kind==='mother'||kind==='father';
+el.classList.add('deluxe-person');el.classList.add(kind==='girl'?'dance-girl':kind==='boy'?'dance-boy':'dance-family');
+el.classList.toggle('dancing',isDancer);el.innerHTML=personSVG(kind);el.setAttribute('aria-label',label+' full body animated character');
+}else if(emoji==='🧸'||label.includes('خرس عروسکی')||label==='خرس'){
+el.classList.add('deluxe-toy');el.innerHTML=teddySVG();
+}else{
+el.classList.add('deluxe-toy');el.style.textShadow='1px 2px 0 #fff,2px 4px 0 #8e6682,3px 6px 7px #49304788';
+}
+}
+const oldRenderDeluxe=renderRoom;
+renderRoom=function(){
+oldRenderDeluxe();
+roomEl.classList.remove('room-bed','room-living','room-kitchen','room-parents','room-kids','room-play');
+roomEl.classList.add('room-'+current);
+decorEl.querySelectorAll('.item').forEach(el=>{const it=state.rooms[current].items[+el.dataset.index];if(it)drawSpecialItem(el,it);});
+};
+const oldAddDeluxe=addItem;
+addItem=function(emoji,label){oldAddDeluxe(emoji,label);};
+function audio(){if(!audioCtx){const A=window.AudioContext||window.webkitAudioContext;if(A)audioCtx=new A();}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function soundFor(it){
+if(!soundEnabled)return;
+const ctx=audio();if(!ctx)return;
+const label=it.label||'',emoji=it.emoji||'',now=ctx.currentTime;
+let base=260+(Array.from(emoji).reduce((a,c)=>a+c.codePointAt(0),0)%420);
+let type='sine',notes=[base],dur=.18;
+if(label.includes('دختر')){notes=[523,659,784,880];type='triangle';dur=.16;}
+else if(label.includes('پسر')){notes=[392,330,294,262];type='square';dur=.2;}
+else if(label.includes('مادر')){notes=[440,554,659];type='sine';}
+else if(label.includes('پدر')){notes=[220,277,330];type='triangle';}
+else if(label.includes('نوزاد')){notes=[740,880,988];type='sine';}
+else if(label.includes('سگ')||emoji==='🐶'){notes=[180,330,220];type='triangle';}
+else if(label.includes('گربه')||emoji==='🐱'){notes=[660,880,660];type='sine';}
+else if(emoji==='🚗'||emoji==='🚂'){notes=[120,160,210];type='sawtooth';}
+else if(emoji==='🧂'){notes=[1600,1300,1000];type='square';}
+else if(emoji==='🫖'){notes=[660,880,1046];type='sine';}
+else if(emoji==='📺'){notes=[330,440,554];type='square';}
+else if(emoji==='💡'){notes=[880,1174];type='sine';}
+else if(emoji==='🧸'){notes=[392,494,587];type='triangle';}
+else if(emoji==='🚰'){notes=[500,720,620];type='sine';}
+else if(emoji==='🛏️'||emoji==='🛋️'){notes=[196,247];type='sine';}
+else if(emoji==='🎈'||emoji==='🦄'){notes=[784,988,1174];type='triangle';}
+notes.forEach((f,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(f,now+i*dur);gain.gain.setValueAtTime(.0001,now+i*dur);gain.gain.exponentialRampToValueAtTime(.075,now+i*dur+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+i*dur+dur*.9);osc.connect(gain);gain.connect(ctx.destination);osc.start(now+i*dur);osc.stop(now+i*dur+dur);});
+}
+document.getElementById('soundToggle').onclick=()=>{soundEnabled=!soundEnabled;document.getElementById('soundToggle').textContent=soundEnabled?'🔊 صدا روشن است':'🔇 صدا خاموش است';};
+document.getElementById('danceAll').onclick=()=>{
+const people=decorEl.querySelectorAll('.deluxe-person');if(!people.length){toast('اول اعضای خانواده را به اتاق اضافه کن!');return;}
+people.forEach(el=>{el.classList.add('dancing');const it=state.rooms[current].items[+el.dataset.index];if(it)soundFor(it);});
+toast('جشن رقص خانوادگی شروع شد! 🎉');
+};
+roomEl.addEventListener('pointerup',e=>{
+const el=e.target.closest('.item');if(!el)return;
+const it=state.rooms[current].items[+el.dataset.index];if(!it)return;
+soundFor(it);
+if(el.classList.contains('deluxe-person')){el.classList.add('dancing');setTimeout(()=>el.classList.remove('dancing'),3500);}
+});
+const oldSpecial=document.getElementById('special').onclick;
+document.getElementById('special').onclick=()=>{
+if(!selectedItem){toast('اول یک وسیله را انتخاب کن');return;}
+const it=state.rooms[current].items[+selectedItem.dataset.index];soundFor(it);
+if(selectedItem.classList.contains('deluxe-person')){selectedItem.classList.add('dancing');setTimeout(()=>selectedItem&&selectedItem.classList.remove('dancing'),4000);}
+else {selectedItem.animate([{transform:'translateY(0) rotate(0) scale(1)'},{transform:'translateY(-28px) rotate(12deg) scale(1.16)'},{transform:'translateY(0) rotate(-10deg) scale(1.04)'},{transform:'translateY(0) rotate(0) scale(1)'}],{duration:1300,easing:'cubic-bezier(.2,.8,.2,1)'});}
+};
+const oldEffect=window.effect;
+})();
+</script>
+
 </body></html>
