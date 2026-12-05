@@ -19,7 +19,9 @@ jobs:
           java-version: '21'
       - name: Install dependencies
         run: npm install
-      - name: Build bundled 3D scene\n        run: npm run build\n      - name: Add Android platform
+      - name: Build bundled 3D scene
+        run: npm run build
+      - name: Add Android platform
         run: npx cap add android
       - name: Sync web assets
         run: npx cap sync android
