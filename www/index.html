@@ -522,7 +522,6 @@ return '<svg class="family-svg" viewBox="0 0 100 150"><ellipse cx="50" cy="145" 
 }
 function kindFor(label){return label.includes('پدر')?'father':label.includes('مادر')?'mother':label.includes('دختر')?'girl':label.includes('پسر')?'boy':label.includes('نوزاد')?'baby':null;}
 function customRender(){
-const old=window.__oldRenderForInteractions;if(old)old();
 decor.querySelectorAll('.item').forEach(el=>{
 const it=state.rooms[current].items[+el.dataset.index];if(!it)return;
 const label=it.label||'',emoji=it.emoji||'',kind=kindFor(label);
