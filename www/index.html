@@ -95,4 +95,94 @@ $('clear').onclick=()=>{if(confirm('همه وسایل این اتاق پاک ش�
 $('export').onclick=()=>{let canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=1200;canvas.height=900;let data=state.rooms[current],r=room();ctx.fillStyle=data.color;ctx.fillRect(0,0,1200,710);ctx.strokeStyle='#ffffff55';ctx.lineWidth=5;for(let x=0;x<1200;x+=110){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,710);ctx.stroke()}ctx.fillStyle='#edc4b8';ctx.fillRect(0,710,1200,190);ctx.strokeStyle='#f9ded3';for(let y=720;y<900;y+=35){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1200,y);ctx.stroke()}ctx.fillStyle='#bde9f5';ctx.fillRect(65,90,190,205);ctx.strokeStyle='white';ctx.lineWidth=20;ctx.strokeRect(65,90,190,205);ctx.beginPath();ctx.moveTo(160,90);ctx.lineTo(160,295);ctx.moveTo(65,192);ctx.lineTo(255,192);ctx.stroke();ctx.fillStyle='#c98b65';ctx.fillRect(1050,490,105,220);ctx.strokeStyle='white';ctx.lineWidth=14;ctx.strokeRect(1050,490,105,220);ctx.textAlign='center';ctx.font='bold 46px Tahoma';ctx.fillStyle='#8c4776';ctx.fillText('Zahra - '+r.name,600,58);ctx.font='76px serif';data.items.forEach(it=>{ctx.fillText(it.emoji,Math.max(45,Math.min(1155,it.x/100*1200)),Math.max(170,Math.min(680,it.y/100*640+100)))});ctx.font='28px Tahoma';ctx.fillStyle='#895b7d';ctx.fillText('My Dream House',600,865);let a=document.createElement('a');a.download='Zahra-'+current+'.png';a.href=canvas.toDataURL('image/png');a.click();toast('عکس اتاق ذخیره شد 📸')};
 $('start').onclick=()=>{$('intro').style.opacity='0';setTimeout(()=>$('intro').remove(),600)};
 renderRoom();renderCatalog();
-</script></body></html>
+</script>
+<style>
+#room .arch{position:absolute;z-index:1;pointer-events:none}
+#room .arch-window{top:22px;width:72px;height:83px;background:linear-gradient(135deg,#a8e5fa,#e4f9ff);border:7px solid #fff;border-radius:8px;box-shadow:0 2px 6px #7775}
+#room .arch-window:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px solid white}
+#room .arch-window:after{content:"";position:absolute;top:50%;left:0;right:0;border-top:4px solid white}
+#room .arch-window.w1{left:18px}#room .arch-window.w2{left:105px}
+#room .arch-window.w3{left:192px}
+#room .arch-island{bottom:79px;left:35%;width:30%;height:43px;background:#d9b48e;border:5px solid #fff;border-radius:10px;box-shadow:0 5px 0 #ad8062}
+#room .arch-island:after{content:"";position:absolute;bottom:-17px;left:12%;width:12px;height:17px;background:#9d755a;box-shadow:115px 0 #9d755a}
+#room .arch-shelf{top:115px;right:15px;width:92px;height:13px;background:#c68e65;border:3px solid white;box-shadow:0 22px 0 -3px #c68e65,0 22px 0 0 white}
+#room .arch-rug{bottom:78px;left:22%;width:56%;height:35px;border-radius:50%;background:#e8a9cc88;border:3px solid #fff9}
+#room .arch-bedwall{bottom:80px;left:12%;width:42%;height:75px;border-radius:12px 12px 0 0;background:#f7d2e7;border:5px solid #fff}
+#room .arch-fireplace{bottom:78px;left:12%;width:90px;height:90px;background:#f2d5c7;border:7px solid white;border-radius:8px}
+#room .arch-fireplace:after{content:"🔥";font-size:35px;position:absolute;bottom:2px;left:20px}
+#room .arch-playmat{bottom:78px;left:12%;width:76%;height:54px;background:repeating-linear-gradient(90deg,#f6a9c7 0 30px,#a8d7f0 30px 60px,#f6df85 60px 90px);border:4px solid white;border-radius:9px}
+#room .item{z-index:4;transform-origin:center;transition:filter .15s}
+#room .item.selected{outline:2px dashed #d94391;outline-offset:3px;border-radius:8px;filter:drop-shadow(0 0 7px #f04ca9)}
+#room .item.jiggle{animation:jiggle .45s ease}
+#room .item.glow{filter:drop-shadow(0 0 14px #ffe66d)}
+#room .item.bubble{animation:bubble .7s ease}
+#room .item.spin{animation:spin .65s ease}
+@keyframes jiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg)}75%{transform:rotate(13deg)}}
+@keyframes bubble{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fx{position:absolute;z-index:8;pointer-events:none;font-size:19px;animation:floatup 1s ease-out forwards}
+@keyframes floatup{to{transform:translateY(-55px) scale(.5);opacity:0}}
+#objectTools{display:flex;gap:7px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:9px}
+#objectTools button{padding:8px 11px;font-size:12px}
+#selectedLabel{font-size:11px;color:#a33d7b;min-width:100%;text-align:center}
+</style>
+<div id="objectTools" class="panel">
+<div id="selectedLabel">برای انتخاب وسیله، یک بار روی آن بزن؛ برای حرکت ویژه، دوبار لمس کن.</div>
+<button id="smaller">➖ کوچک‌تر</button><button id="bigger">➕ بزرگ‌تر</button>
+<button id="special">✨ حرکت ویژه</button><button id="removeSelected">🗑️ حذف وسیله</button>
+</div>
+<script>
+(()=>{
+let selectedItem=null,lastTap=0,lastTapIndex=-1;
+const roomEl=document.getElementById('room'),decorEl=document.getElementById('decor');
+const getData=()=>state.rooms[current];
+function selectItem(el){if(selectedItem)selectedItem.classList.remove('selected');selectedItem=el;el.classList.add('selected');let i=+el.dataset.index,it=getData().items[i];document.getElementById('selectedLabel').textContent='انتخاب شد: '+it.label+' | اندازه: '+Math.round((it.scale||1)*100)+'٪';}
+function sizeSelected(factor){if(!selectedItem)return toast('اول یک وسیله را انتخاب کن');let i=+selectedItem.dataset.index,it=getData().items[i];it.scale=Math.max(.45,Math.min(2.2,(it.scale||1)*factor));selectedItem.style.fontSize=(52*it.scale)+'px';document.getElementById('selectedLabel').textContent='انتخاب شد: '+it.label+' | اندازه: '+Math.round(it.scale*100)+'٪';save();}
+document.getElementById('smaller').onclick=()=>sizeSelected(.82);
+document.getElementById('bigger').onclick=()=>sizeSelected(1.22);
+document.getElementById('removeSelected').onclick=()=>{if(!selectedItem)return toast('وسیله‌ای انتخاب نشده');let i=+selectedItem.dataset.index;getData().items.splice(i,1);selectedItem=null;save();renderRoom();toast('وسیله برداشته شد');};
+function effect(el,it){let label=(it.label||'').toLowerCase(),emoji=it.emoji;
+el.classList.remove('jiggle','glow','bubble','spin');void el.offsetWidth;
+let fx='✨',cls='jiggle';
+if(emoji==='🧂'||label.includes('نمک')){fx='🧂';cls='jiggle';}
+else if(emoji==='🧼'||label.includes('صابون')){fx='🫧';cls='bubble';}
+else if(emoji==='💡'||label.includes('چراغ')||label.includes('آباژور')){fx='💡';cls='glow';}
+else if(emoji==='🚰'||label.includes('سینک')){fx='💦';cls='jiggle';}
+else if(emoji==='🌀'||label.includes('پنکه')){fx='💨';cls='spin';}
+else if(emoji==='🧊'||label.includes('یخچال')){fx='❄️';cls='jiggle';}
+else if(emoji==='🚪'||label.includes('در')){fx='🚪';cls='bubble';}
+else if(emoji==='🪑'||emoji==='🛋️'||emoji==='🛏️'){fx='💗';cls='bubble';}
+else if(emoji==='🐱'||emoji==='🐶'){fx='💕';cls='bubble';}
+else if(emoji==='🌸'||emoji==='🌷'||emoji==='🪴'){fx='🌼';cls='spin';}
+else if(emoji==='🎈'||emoji==='🎀'){fx='🎉';cls='bubble';}
+el.classList.add(cls);
+let box=el.getBoundingClientRect(),parent=decorEl.getBoundingClientRect(),p=document.createElement('span');p.className='fx';p.textContent=fx;p.style.left=(box.left-parent.left+box.width/2)+'px';p.style.top=(box.top-parent.top)+'px';decorEl.append(p);setTimeout(()=>p.remove(),1050);
+if(emoji==='💡'||label.includes('چراغ')||label.includes('آباژور')){el.dataset.on=el.dataset.on==='1'?'0':'1';el.style.filter=el.dataset.on==='1'?'drop-shadow(0 0 15px #ffe66d) brightness(1.25)':'none';}
+if(emoji==='🧂'||label.includes('نمک')){for(let n=0;n<5;n++){let q=document.createElement('span');q.className='fx';q.textContent='·';q.style.left=(box.left-parent.left+box.width/2+(Math.random()*34-17))+'px';q.style.top=(box.top-parent.top+15)+'px';q.style.color='#fff';decorEl.append(q);setTimeout(()=>q.remove(),900);}}
+if(emoji==='🧼'||label.includes('صابون')){for(let n=0;n<4;n++){let q=document.createElement('span');q.className='fx';q.textContent='🫧';q.style.left=(box.left-parent.left+Math.random()*box.width)+'px';q.style.top=(box.top-parent.top)+'px';decorEl.append(q);setTimeout(()=>q.remove(),1100);}}
+}
+function buildArchitecture(){
+roomEl.querySelectorAll('.arch').forEach(x=>x.remove());
+let add=(cls,style)=>{let e=document.createElement('div');e.className='arch '+cls;e.style.cssText=style||'';roomEl.append(e)};
+let configs={
+bed:()=>{add('arch-window w1');add('arch-window w2');add('arch-rug');add('arch-bedwall');},
+living:()=>{add('arch-window w1');add('arch-window w2');add('arch-fireplace');add('arch-rug');add('arch-shelf');},
+kitchen:()=>{add('arch-window w1');add('arch-window w2');add('arch-island');add('arch-shelf');},
+parents:()=>{add('arch-window w1');add('arch-window w2');add('arch-rug');add('arch-bedwall');add('arch-shelf');},
+kids:()=>{add('arch-window w1');add('arch-window w2');add('arch-playmat');add('arch-shelf');},
+play:()=>{add('arch-window w1');add('arch-window w2');add('arch-playmat');add('arch-shelf');}
+};(configs[current]||configs.bed)();
+let old=roomEl.querySelector('#window');if(old)old.style.display='none';
+}
+const oldRender=renderRoom;
+renderRoom=function(){oldRender();buildArchitecture();selectedItem=null;};
+const oldAdd=addItem;
+addItem=function(emoji,label){oldAdd(emoji,label);};
+roomEl.addEventListener('pointerup',e=>{let el=e.target.closest('.item');if(!el)return;let i=+el.dataset.index,now=Date.now();if(now-lastTap<420&&i===lastTapIndex){let it=getData().items[i];effect(el,it);lastTap=0;}else{selectItem(el);lastTap=now;lastTapIndex=i;}});
+document.getElementById('special').onclick=()=>{if(!selectedItem)return toast('اول یک وسیله را انتخاب کن');effect(selectedItem,getData().items[+selectedItem.dataset.index]);};
+const originalUndo=document.getElementById('undo').onclick;
+document.getElementById('undo').addEventListener('click',()=>{selectedItem=null;});
+})();
+</script>
+
+</body></html>
