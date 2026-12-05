@@ -1,0 +1,17 @@
+{
+  "name": "pink-dream-house",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-friendly children's house decorating game",
+  "scripts": {
+    "build": "echo Static game ready",
+    "cap:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
+  }
+}
