@@ -2,16 +2,18 @@
   "name": "pink-dream-house",
   "version": "1.0.0",
   "private": true,
-  "description": "Offline-friendly children's house decorating game",
+  "description": "Offline-friendly children's house decorating game with real-time 3D object viewer",
   "scripts": {
-    "build": "echo Static game ready",
+    "build": "esbuild src/three-scene.js --bundle --format=iife --outfile=www/three-scene.js",
     "cap:sync": "cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "7.6.11",
-    "@capacitor/core": "7.6.11"
+    "@capacitor/core": "7.6.11",
+    "three": "^0.181.2"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.6.11"
+    "@capacitor/cli": "7.6.11",
+    "esbuild": "^0.27.0"
   }
 }
