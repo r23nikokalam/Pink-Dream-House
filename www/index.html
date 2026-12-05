@@ -104,7 +104,7 @@ function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;setTimeout
 function renderStats(){let done=Object.values(state.rooms).filter(x=>x.items.length>=4).length;$('stars').textContent=state.stars;$('level').textContent=Math.min(state.unlocked,6);$('roomCount').textContent=done;$('bar').style.width=(done/6*100)+'%'}
 function renderRooms(){document.querySelectorAll('.roomBtn').forEach((b,i)=>{let r=roomInfo[i],unlocked=i<state.unlocked;b.disabled=!unlocked;b.classList.toggle('locked',!unlocked);b.classList.toggle('active',r.id===current);b.innerHTML='<b>'+r.icon+'</b>'+r.name+(unlocked?'':' 🔒')})}
 function renderMission(){let r=room(),n=state.rooms[current].items.length,complete=n>=r.goal;$('mission').innerHTML='<strong>مأموریت '+(roomInfo.findIndex(x=>x.id===current)+1)+':</strong> '+r.name+' را با '+r.goal+' وسیله یا بیشتر زیبا کن.<br><span class="reward">⭐ ⭐ ⭐</span> <span id="missionStatus">'+Math.min(n,r.goal)+' از '+r.goal+' وسیله قرار داده شده '+(complete?'— آفرین! مرحله کامل شد 🎉':'')+'</span>'; }
-function renderRoom(){let r=room(),data=state.rooms[current];$('wall').style.background='repeating-linear-gradient(90deg,transparent 0 89px,#ffffff35 90px 93px),'+data.color;$('roomTitle').textContent=r.name;$('decor').innerHTML='';data.items.forEach((it,i)=>{let el=document.createElement('span');el.className='item';el.textContent=it.emoji;el.style.left=it.x+'%';el.style.top=it.y+'%';el.style.scale=String(it.scale||1);el.dataset.index=i;el.title=it.label;el.dataset.emoji=it.emoji;el.addEventListener('pointerdown',e=>startDrag(e,el));$('decor').append(el)});renderMission();renderStats();renderRooms()}
+function renderRoom(){let r=room(),data=state.rooms[current];$('wall').style.background='repeating-linear-gradient(90deg,transparent 0 89px,#ffffff35 90px 93px),'+data.color;$('roomTitle').textContent=r.name;$('decor').innerHTML='';data.items.forEach((it,i)=>{let el=document.createElement('span');el.className='item';el.textContent=it.emoji;el.style.left=it.x+'%';el.style.top=it.y+'%';el.style.scale=String(it.scale||1);el.dataset.index=i;el.title=it.label;el.dataset.emoji=it.emoji;el.addEventListener('pointerdown',e=>startDrag(e,el));$('decor').append(el)});renderMission();renderStats();renderRooms();window.__refresh3DRoom?.();}
 let activeItemPointers=new Map(),gesture=null;
 function startDrag(e,el){
 e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -123,11 +123,11 @@ const p=activeItemPointers.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.cli
 if(gesture&&gesture.el===p.el){
 const a=activeItemPointers.get(gesture.ids[0]),b=activeItemPointers.get(gesture.ids[1]);if(!a||!b)return;
 const d=Math.hypot(b.x-a.x,b.y-a.y),scale=Math.max(.4,Math.min(2.8,gesture.startScale*d/gesture.startDistance));
-p.el.style.scale=String(scale);const it=state.rooms[current].items[+p.el.dataset.index];it.scale=scale;return;
+p.el.style.scale=String(scale);const it=state.rooms[current].items[+p.el.dataset.index];it.scale=scale;window.__refresh3DRoom?.();return;
 }
 if(dragging&&dragging.el===p.el&&activeItemPointers.size===1){
 const r=$('decor').getBoundingClientRect(),dx=(e.clientX-dragging.startX)/r.width*100,dy=(e.clientY-dragging.startY)/r.height*100;
-p.el.style.left=Math.max(0,Math.min(88,dragging.origX+dx))+'%';p.el.style.top=Math.max(0,Math.min(75,dragging.origY+dy))+'%';
+p.el.style.left=Math.max(0,Math.min(88,dragging.origX+dx))+'%';p.el.style.top=Math.max(0,Math.min(75,dragging.origY+dy))+'%';window.__refresh3DRoom?.();
 }
 }
 function endDrag(e){
@@ -148,7 +148,7 @@ $('undo').onclick=()=>{state.rooms[current].items.pop();save();renderRoom();toas
 $('clear').onclick=()=>{if(confirm('همه وسایل این اتاق پاک شوند؟')){state.rooms[current].items=[];save();renderRoom()}};
 $('export').onclick=()=>{let canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=1200;canvas.height=900;let data=state.rooms[current],r=room();ctx.fillStyle=data.color;ctx.fillRect(0,0,1200,710);ctx.strokeStyle='#ffffff55';ctx.lineWidth=5;for(let x=0;x<1200;x+=110){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,710);ctx.stroke()}ctx.fillStyle='#edc4b8';ctx.fillRect(0,710,1200,190);ctx.strokeStyle='#f9ded3';for(let y=720;y<900;y+=35){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1200,y);ctx.stroke()}ctx.fillStyle='#bde9f5';ctx.fillRect(65,90,190,205);ctx.strokeStyle='white';ctx.lineWidth=20;ctx.strokeRect(65,90,190,205);ctx.beginPath();ctx.moveTo(160,90);ctx.lineTo(160,295);ctx.moveTo(65,192);ctx.lineTo(255,192);ctx.stroke();ctx.fillStyle='#c98b65';ctx.fillRect(1050,490,105,220);ctx.strokeStyle='white';ctx.lineWidth=14;ctx.strokeRect(1050,490,105,220);ctx.textAlign='center';ctx.font='bold 46px Tahoma';ctx.fillStyle='#8c4776';ctx.fillText('Zahra - '+r.name,600,58);ctx.font='76px serif';data.items.forEach(it=>{ctx.fillText(it.emoji,Math.max(45,Math.min(1155,it.x/100*1200)),Math.max(170,Math.min(680,it.y/100*640+100)))});ctx.font='28px Tahoma';ctx.fillStyle='#895b7d';ctx.fillText('My Dream House',600,865);let a=document.createElement('a');a.download='Zahra-'+current+'.png';a.href=canvas.toDataURL('image/png');a.click();toast('عکس اتاق ذخیره شد 📸')};
 $('start').onclick=()=>{$('intro').style.opacity='0';setTimeout(()=>$('intro').remove(),600)};
-renderRoom();renderCatalog();
+renderRoom();renderCatalog();window.__getRoom3DItems=()=>state.rooms[current].items.map(it=>({emoji:it.emoji,label:it.label,x:it.x,y:it.y,scale:it.scale||1}));
 </script>
 <style>
 #room .arch{position:absolute;z-index:1;pointer-events:none}
@@ -592,7 +592,7 @@ window.renderRoom();
 </script>
 
 <style>
-#threeViewer{position:fixed;inset:0;z-index:1000;background:#3a233dbb;display:none;align-items:center;justify-content:center;padding:16px}
+#threeRoomCanvas{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}#threeRoomCanvas canvas{display:block;width:100%;height:100%}#room .item{color:transparent!important;text-shadow:none!important}#room .item svg{opacity:0!important}\n#threeViewer{position:fixed;inset:0;z-index:1000;background:#3a233dbb;display:none;align-items:center;justify-content:center;padding:16px}
 #threeViewer.show{display:flex}
 #threeCard{width:min(560px,100%);background:#fff8fc;border:3px solid #fff;border-radius:22px;box-shadow:0 18px 60px #24112666;padding:13px;color:#68445d}
 #threeTitle{text-align:center;font-weight:bold;font-size:16px;margin:2px 0 10px}
