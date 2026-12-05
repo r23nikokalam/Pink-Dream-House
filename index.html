@@ -402,10 +402,10 @@ if(el.classList.contains('deluxe-person')){el.classList.add('dancing');setTimeou
 });
 const oldSpecial=document.getElementById('special').onclick;
 document.getElementById('special').onclick=()=>{
-if(!selectedItem){toast('اول یک وسیله را انتخاب کن');return;}
-const it=state.rooms[current].items[+selectedItem.dataset.index];soundFor(it);
-if(selectedItem.classList.contains('deluxe-person')){selectedItem.classList.add('dancing');setTimeout(()=>selectedItem&&selectedItem.classList.remove('dancing'),4000);}
-else {selectedItem.animate([{transform:'translateY(0) rotate(0) scale(1)'},{transform:'translateY(-28px) rotate(12deg) scale(1.16)'},{transform:'translateY(0) rotate(-10deg) scale(1.04)'},{transform:'translateY(0) rotate(0) scale(1)'}],{duration:1300,easing:'cubic-bezier(.2,.8,.2,1)'});}
+const chosen=decorEl.querySelector('.item.selected');if(!chosen){toast('اول یک وسیله را انتخاب کن');return;}
+const it=state.rooms[current].items[+chosen.dataset.index];soundFor(it);
+if(chosen.classList.contains('deluxe-person')){chosen.classList.add('dancing');setTimeout(()=>chosen.classList.remove('dancing'),4000);}
+else {chosen.animate([{transform:'translateY(0) rotate(0) scale(1)'},{transform:'translateY(-28px) rotate(12deg) scale(1.16)'},{transform:'translateY(0) rotate(-10deg) scale(1.04)'},{transform:'translateY(0) rotate(0) scale(1)'}],{duration:1300,easing:'cubic-bezier(.2,.8,.2,1)'});}
 };
 const oldEffect=window.effect;
 })();
