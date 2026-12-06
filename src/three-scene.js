@@ -22,25 +22,62 @@ import * as THREE from 'three';
   function person(label){
     const girl=label.includes('دختر'), mother=label.includes('مادر'), father=label.includes('پدر'), baby=label.includes('نوزاد');
     const shirt=girl||mother?M.pink:(father?M.blue:M.lilac);
-    box(.48,.62,.27,shirt,0,.92,0);
-    sphere(.22,M.skin,0,1.42,0,1,.98,.92);
-    sphere(.23,M.hair,0,1.57,-.025,1,.55,.95);
-    if(girl||mother){sphere(.095,M.hair,-.22,1.35,0,.7,1.8,.7);sphere(.095,M.hair,.22,1.35,0,.7,1.8,.7);}
-    sphere(.025,M.dark,-.075,1.43,.2);sphere(.025,M.dark,.075,1.43,.2);
-    sphere(.018,M.red,0,1.34,.215,1,1,.4);
-    limb([-.16,.64,0],[-.27,.25,.02],.07,M.skin);limb([.16,.64,0],[.27,.25,.02],.07,M.skin);
-    limb([-.12,.62,0],[-.13,.12,0],.075,shirt);limb([.12,.62,0],[.13,.12,0],.075,shirt);
-    box(.2,.08,.32,M.white,-.13,.05,.06);box(.2,.08,.32,M.white,.13,.05,.06);
-    if(baby){sphere(.08,M.gold,0,1.73,0);}
+    const trousers=father?M.dark:(girl||mother?M.pale:M.blue);
+    // Compact, proportionate doll anatomy: torso, shoulders, elbows, wrists, hips, knees and shoes.
+    const torso=mesh(new THREE.CapsuleGeometry(.235,.34,6,16),shirt,0,.98,0);torso.scale.set(1,.95,.72);
+    sphere(.205,M.skin,0,1.56,0,1,.98,.92);
+    sphere(.215,M.hair,0,1.69,-.035,1,.55,.95);
+    if(girl||mother){
+      sphere(.085,M.hair,-.205,1.51,-.015,.8,1.5,.8);
+      sphere(.085,M.hair,.205,1.51,-.015,.8,1.5,.8);
+    }
+    // Eyes and a small smile face the front (+Z).
+    sphere(.018,M.dark,-.068,1.57,.185);sphere(.018,M.dark,.068,1.57,.185);
+    const smile=mesh(new THREE.TorusGeometry(.045,.008,6,16,Math.PI),M.red,0,1.49,.19);smile.rotation.z=Math.PI;
+    const limbSegment=(a,b,r,material)=>{limb(a,b,r,material);sphere(r,material,...a);sphere(r*.92,material,...b);};
+    for(const side of [-1,1]){
+      const x=side;
+      // Sleeves and arms: shoulder -> elbow -> wrist, kept outside the torso silhouette.
+      limbSegment([x*.205,1.22,0],[x*.31,.91,.015],.073,shirt);
+      limbSegment([x*.31,.91,.015],[x*.34,.68,.055],.052,M.skin);
+      sphere(.055,M.skin,x*.34,.64,.06,.9,.8,.7);
+      // Legs start beneath the torso and remain separate from the arms.
+      limbSegment([x*.105,.69,0],[x*.12,.34,.015],.083,trousers);
+      limbSegment([x*.12,.34,.015],[x*.13,.12,.035],.063,trousers);
+      // Shoes are short and sit directly under each ankle.
+      const shoe=mesh(new THREE.CapsuleGeometry(.065,.105,4,10),M.white,x*.13,.075,.105);
+      shoe.rotation.x=Math.PI/2;shoe.rotation.z=side*.08;
+    }
+    if(baby){
+      // A seated baby has a shorter body and tucked legs rather than adult proportions.
+      torso.scale.set(.9,.72,.75);torso.position.y=.9;
+    }
   }
   function animal(cat){
     const fur=cat?M.gold:mat('#c58b58');
-    sphere(.38,fur,0,.48,0,1.3,.8,.8);sphere(.23,fur,.28,.84,.03);
-    for(const x of [-.12,.12]){limb([x,.32,0],[x-.02,.06,.02],.055,fur);}
-    if(cat){for(const x of [-.13,.13]){const ear=mesh(new THREE.ConeGeometry(.09,.22,4),fur,x,.99,0);ear.rotation.z=x<0?.16:-.16;}}
-    else{sphere(.13,mat('#78513b'),.1,.95,-.02,.65,1.25,.55);}
-    sphere(.025,M.dark,.2,.87,.21);sphere(.025,M.dark,.36,.87,.21);sphere(.035,M.red,.28,.78,.23);
-    const tail=mesh(new THREE.TorusGeometry(.22,.045,8,24,Math.PI*1.25),fur,-.42,.58,-.02);tail.rotation.z=1.2;
+    // Four-legged body is horizontal; head, muzzle, ears and paws share one coherent scale.
+    sphere(.31,fur,-.02,.52,0,1.42,.78,.82);
+    sphere(.205,fur,.34,.73,.015,1,.95,.9);
+    sphere(.105,fur,.49,.66,.16,.9,.72,.65);
+    if(cat){
+      for(const x of [.22,.46]){
+        const ear=mesh(new THREE.ConeGeometry(.075,.19,12),fur,x,.91,.005);
+        ear.rotation.z=x<.3?.13:-.13;
+      }
+    }else{
+      for(const x of [.22,.46])sphere(.09,mat('#78513b'),x,.77,-.06,.55,1.35,.55);
+    }
+    sphere(.018,M.dark,.43,.76,.225);sphere(.018,M.dark,.57,.76,.225);
+    sphere(.026,M.red,.5,.68,.245);
+    // Four short, weight-bearing legs placed symmetrically under the body.
+    for(const x of [-.22,.25])for(const z of [-.13,.16]){
+      limb([x,.43,z],[x,.13,z+.015],.052,fur);
+      sphere(.058,fur,x,.105,z+.025,1,.65,1.2);
+    }
+    // Tail emerges from the rear and is visible in profile and during rotation.
+    const tail=mesh(new THREE.CapsuleGeometry(.045,.29,5,10),fur,-.43,.67,-.015);
+    tail.rotation.z=cat?-.95:-.45;
+    if(cat){sphere(.055,fur,-.58,.82,-.015);}
   }
   function bed(){box(1.35,.18,.9,M.wood,0,.25,0);box(1.42,.46,.12,M.lilac,0,.48,-.4);box(1.2,.12,.72,M.white,0,.39,.02);box(.42,.12,.26,M.pale,-.38,.49,-.18);box(.42,.12,.26,M.pale,.38,.49,-.18);for(const x of [-.55,.55])for(const z of [-.32,.32])box(.1,.24,.1,M.wood,x,.1,z);}
   function chair(){box(.68,.12,.62,M.pink,0,.55,0);box(.68,.65,.12,M.lilac,0,.9,-.25);for(const x of [-.25,.25])for(const z of [-.22,.22])box(.09,.55,.09,M.wood,x,.28,z);}
@@ -89,29 +126,41 @@ import * as THREE from 'three';
     }
     const result=model;model=previous;return result;
   }
-  let roomRenderer,roomScene,roomCamera,roomCanvas,roomGroups=[],roomSignatures=[];
+  let roomRenderer,roomScene,roomCamera,roomCanvas,roomGroups=[],roomSignatures=[],roomRaycaster=new THREE.Raycaster(),roomPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
   function initRoomScene(){
     if(roomRenderer)return;
-    const host=$('room');
+    const host=$('room'),decor=$('decor');
     roomCanvas=document.createElement('div');roomCanvas.id='threeRoomCanvas';
+    // Match the exact draggable/decorating area; leave the floor strip unobstructed.
+    roomCanvas.style.cssText='position:absolute;inset:0 0 70px;z-index:3;pointer-events:none;overflow:hidden';
     host.appendChild(roomCanvas);
     roomScene=new THREE.Scene();
-    roomCamera=new THREE.PerspectiveCamera(36,1,.1,100);
-    roomCamera.position.set(0,5.8,9.5);roomCamera.lookAt(0,.55,0);
+    roomCamera=new THREE.OrthographicCamera(-5,5,4,-4,.1,100);
+    roomCamera.position.set(0,7.5,10);roomCamera.lookAt(0,.35,0);
     roomRenderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
     roomRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
     roomRenderer.setClearColor(0x000000,0);
     roomRenderer.outputColorSpace=THREE.SRGBColorSpace;
     roomCanvas.appendChild(roomRenderer.domElement);
-    roomScene.add(new THREE.HemisphereLight('#ffffff','#c9a9bd',2.4));
-    const key=new THREE.DirectionalLight('#ffffff',3.1);key.position.set(2,7,5);roomScene.add(key);
-    const fill=new THREE.DirectionalLight('#f5c5e1',1.25);fill.position.set(-5,3,-4);roomScene.add(fill);
+    roomScene.add(new THREE.HemisphereLight('#ffffff','#c9a9bd',2.2));
+    const key=new THREE.DirectionalLight('#ffffff',2.7);key.position.set(2,8,5);roomScene.add(key);
+    const fill=new THREE.DirectionalLight('#f5c5e1',1.1);fill.position.set(-5,4,-4);roomScene.add(fill);
     resizeRoom();
   }
   function resizeRoom(){
     if(!roomRenderer)return;
-    const w=Math.max(1,roomCanvas.clientWidth),h=Math.max(1,roomCanvas.clientHeight);
-    roomRenderer.setSize(w,h,false);roomCamera.aspect=w/h;roomCamera.updateProjectionMatrix();
+    const w=Math.max(1,roomCanvas.clientWidth),h=Math.max(1,roomCanvas.clientHeight),aspect=w/h,viewH=7.8;
+    roomRenderer.setSize(w,h,false);
+    roomCamera.left=-viewH*aspect/2;roomCamera.right=viewH*aspect/2;
+    roomCamera.top=viewH/2;roomCamera.bottom=-viewH/2;roomCamera.updateProjectionMatrix();
+  }
+  function roomPoint(xPct,yPct){
+    const rect=roomCanvas.getBoundingClientRect();
+    const ndc=new THREE.Vector2((xPct/100)*2-1,1-(yPct/100)*2);
+    roomRaycaster.setFromCamera(ndc,roomCamera);
+    const point=new THREE.Vector3();
+    roomRaycaster.ray.intersectPlane(roomPlane,point);
+    return point;
   }
   function refreshRoom(){
     if(!roomRenderer)return;
@@ -123,11 +172,11 @@ import * as THREE from 'three';
       items.forEach(it=>{const g=build(it.label||'',it.emoji||'',false);roomScene.add(g);roomGroups.push(g);});
       roomSignatures=signatures;
     }
-    const width=2*9.5*Math.tan(THREE.MathUtils.degToRad(36/2))*roomCamera.aspect;
     items.forEach((it,i)=>{
       const g=roomGroups[i];if(!g)return;
-      const scale=Math.max(.22,Math.min(1.7,.62*(it.scale||1)));
-      g.position.set(((Number(it.x)||50)/100-.5)*width*.86,0,(.5-(Number(it.y)||50)/100)*3.6);
+      const p=roomPoint(Number(it.x)||50,Number(it.y)||50);
+      g.position.set(p.x,0,p.z);
+      const scale=Math.max(.35,Math.min(1.45,.78*(it.scale||1)));
       g.scale.setScalar(scale);
     });
   }
